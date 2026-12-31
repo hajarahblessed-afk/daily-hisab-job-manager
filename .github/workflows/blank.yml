@@ -17,9 +17,7 @@ jobs:
       - name: Extract Project ZIP
         run: |
           mkdir project
-          unzip -q "daily-hisab-&-job-manager.zip" -d project
-          find project -name gradlew
-
+          unzip -q "daily hisab and job manager.zip" -d project
       - name: Setup Java
         uses: actions/setup-java@v4
         with:
