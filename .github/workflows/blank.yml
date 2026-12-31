@@ -30,12 +30,23 @@ jobs:
         run: |
           sed -i '/alias(libs.plugins.google.services)/d' project/app/build.gradle.kts
           sed -i '/import com.google.gms.googleservices.GoogleServicesPlugin.MissingGoogleServicesStrategy/d' project/app/build.gradle.kts
-          sed -i '/missingGoogleServicesStrategy/d' project/app/build.gradle.kts
+          
       - name: Build APK
         run: |
           cd project
+          keytool -genkeypair -v \
+            -keystore debug.keystore \
+            -storepass android \
+            -alias androiddebugkey \
+            -keypass android \
+            -dname "CN=Android Debug,O=Android,C=US" \
+            -keyalg RSA \
+            -keysize 2048 \
+            -validity 10000
+          ls -l debug.keystore
           chmod +x gradlew
           ./gradlew assembleDebug -x validateSigningDebug
+
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
