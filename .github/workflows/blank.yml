@@ -31,17 +31,6 @@ jobs:
           sed -i '/alias(libs.plugins.google.services)/d' project/app/build.gradle.kts
           sed -i '/import com.google.gms.googleservices.GoogleServicesPlugin.MissingGoogleServicesStrategy/d' project/app/build.gradle.kts
           sed -i '/missingGoogleServicesStrategy/d' project/app/build.gradle.kts
-          - name: Generate Debug Keystore
-          run: |
-          keytool -genkeypair -v \
-            -keystore project/debug.keystore \
-            -storepass android \
-            -alias androiddebugkey \
-            -keypass android \
-            -dname "CN=Android Debug,O=Android,C=US" \
-            -keyalg RSA \
-            -keysize 2048 \
-            -validity 10000
       - name: Build APK
         run: |
           cd project
