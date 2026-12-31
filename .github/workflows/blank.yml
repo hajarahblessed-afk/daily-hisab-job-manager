@@ -26,7 +26,9 @@ jobs:
 
       - name: Setup Android SDK
         uses: android-actions/setup-android@v4
-
+      - name: Disable Google Services
+        run: |
+          sed -i '/alias(libs.plugins.google.services)/d' project/app/build.gradle.kts
       - name: Build APK
         run: |
           cd project
