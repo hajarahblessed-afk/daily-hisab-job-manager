@@ -1,4 +1,4 @@
-name: Build Android APK
+name: setup android sdk
 
 on:
   push:
@@ -25,6 +25,8 @@ jobs:
 
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          accept-android-sdk-licenses: true
 
       - name: Build APK
         run: |
