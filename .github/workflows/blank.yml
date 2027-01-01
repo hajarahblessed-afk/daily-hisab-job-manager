@@ -1,3 +1,4 @@
+
 name: Build Daily Hisab APK
 
 on:
@@ -16,8 +17,9 @@ jobs:
 
       - name: Extract Project ZIP
         run: |
-          mkdir project
+          mkdir -p project
           unzip -q "daily-hisab-&-job-manager.zip" -d project
+
       - name: Setup Java
         uses: actions/setup-java@v4
         with:
@@ -25,14 +27,15 @@ jobs:
           java-version: '17'
 
       - name: Setup Android SDK
-        uses:   
-        
+        uses: android-actions/setup-android@v4
+
       - name: Disable Google Services
         run: |
           sed -i '/alias(libs.plugins.google.services)/d' project/app/build.gradle.kts
           sed -i '/import com.google.gms.googleservices.GoogleServicesPlugin.MissingGoogleServicesStrategy/d' project/app/build.gradle.kts
+          sed -i '/googleServices[[:space:]]*{/d' project/app/build.gradle.kts
           sed -i '/missingGoogleServicesStrategy/d' project/app/build.gradle.kts
-          sed -i '/googleServices { missingGoogleServicesStrategy/d' project/app/build.gradle.kts
+
       - name: Build APK
         run: |
           cd project
@@ -49,9 +52,8 @@ jobs:
           chmod +x gradlew
           ./gradlew assembleDebug -x validateSigningDebug
 
-
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: Daily-Hisab-APK
-          path: project/**/app/build/outputs/apk/debug/*.apk
+          path: project/app/build/outputs/apk/debug/*.apk
