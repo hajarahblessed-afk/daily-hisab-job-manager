@@ -25,12 +25,12 @@ jobs:
           java-version: '17'
 
       - name: Setup Android SDK
-        uses: android-actions/setup-android@v4
-      - name: Disable Google Services
+        uses:      - name: Disable Google Services
         run: |
           sed -i '/alias(libs.plugins.google.services)/d' project/app/build.gradle.kts
           sed -i '/import com.google.gms.googleservices.GoogleServicesPlugin.MissingGoogleServicesStrategy/d' project/app/build.gradle.kts
-          
+          sed -i '/missingGoogleServicesStrategy/d' project/app/build.gradle.kts
+          sed -i '/googleServices { missingGoogleServicesStrategy/d' project/app/build.gradle.kts
       - name: Build APK
         run: |
           cd project
